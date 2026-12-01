@@ -72,6 +72,8 @@ body {
     border-bottom: 1px solid var(--border);
 
     background: var(--surface);
+
+    position: relative;
 }
 
 .header h1 {
@@ -391,8 +393,16 @@ svg text {
    LINKS
 ======================================== */
 
+.social-links {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+
+    display: flex;
+    gap: 10px;
+}
+
 .github-link {
-    position: fixed;
     top: 1.5rem;
     right: 1.5rem;
     color: var(--border);
@@ -403,7 +413,6 @@ svg text {
 }
 
 .instagram-link {
-    position: fixed;
     top: 1.5rem;
     right: calc(1.5rem + clamp(1.7rem, 4vw, 2.5rem) + 10px); /* etwas links vom GitHub-Icon */
     color: var(--border);
