@@ -396,8 +396,6 @@ svg text {
     top: 1.5rem;
     right: 1.5rem;
     color: var(--border);
-    height: clamp(1.7rem, 4vw, 2.5rem);
-    width: clamp(1.7rem, 4vw, 2.5rem);
 }
 
 .github-link:hover {
@@ -409,10 +407,14 @@ svg text {
     top: 1.5rem;
     right: calc(1.5rem + clamp(1.7rem, 4vw, 2.5rem) + 10px); /* etwas links vom GitHub-Icon */
     color: var(--border);
-    height: clamp(1.7rem, 4vw, 2.5rem);
-    width: clamp(1.7rem, 4vw, 2.5rem);
 }
 
 .instagram-link:hover {
     color: #E1306C; /* Instagram Pink */
+}
+
+.github-link svg,
+.instagram-link svg {
+    width: clamp(1.7rem, 4vw, 2.5rem);
+    height: clamp(1.7rem, 4vw, 2.5rem);
 }
