@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tragwerke Rechner</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <h1>TWL Checker</h1>
+    <p>Automatische Berechnung anhand der Matrikelnummer</p>
+</header>
+
+<main class="container">
+
+    <!-- Eingabebereich -->
+    <section class="input-section">
+        <h2>Eingaben</h2>
+
+        <div class="input-grid">
+
+            <div class="input-group">
+                <label for="matrikelnummer">
+                    Matrikelnummer
+                </label>
+                <input
+                        type="text"
+                        id="matrikelnummer"
+                        placeholder="z.B. 12345678"
+                >
+            </div>
+
+            <button id="calculateBtn">
+                Berechnen
+            </button>
+
+        </div>
+    </section>
+
+    <!-- Aufgabenbereich -->
+    <section class="tasks-section">
+        <div id="tasksContainer"></div>
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>

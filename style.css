@@ -1,0 +1,388 @@
+/* ========================================
+   RESET
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ========================================
+   FARBSCHEMA
+======================================== */
+
+:root {
+    --bg: #0f1117;
+
+    --surface: #1a1d26;
+    --surface-hover: #222733;
+
+    --border: #2d3445;
+
+    --text: #f3f4f6;
+    --text-secondary: #a1a8b8;
+
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+
+    --success-bg: rgba(59, 130, 246, 0.1);
+
+    --radius: 12px;
+}
+
+/* ========================================
+   BODY
+======================================== */
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+
+    background: var(--bg);
+    color: var(--text);
+
+    min-height: 100vh;
+
+    width: 100%;
+}
+
+/* ========================================
+   LAYOUT
+======================================== */
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.header {
+    text-align: center;
+
+    padding: 1.5rem 1rem;
+
+    border-bottom: 1px solid var(--border);
+
+    background: var(--surface);
+}
+
+.header h1 {
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    line-height: 1.1;
+}
+
+.header p {
+    margin-top: 0.5rem;
+
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* ========================================
+   CARDS
+======================================== */
+
+.input-section,
+.task-card {
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.input-section {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+}
+
+.task-card {
+    padding: 1.25rem;
+
+    min-width: 0;
+    overflow: hidden;
+}
+
+.task-card h3 {
+    margin-bottom: 1rem;
+}
+
+.task-card h4 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+
+    color: var(--text);
+    font-size: 1rem;
+}
+
+/* ========================================
+   TASKS
+======================================== */
+
+.tasks-section {
+    margin-top: 1.5rem;
+}
+
+#tasksContainer {
+    display: grid;
+    gap: 1.25rem;
+
+    min-width: 0;
+}
+
+/* ========================================
+   INPUTS
+======================================== */
+
+.input-grid {
+    display: flex;
+    gap: 1rem;
+    align-items: end;
+
+    margin-top: 1rem;
+}
+
+.input-group {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    margin-bottom: 0.5rem;
+
+    color: var(--text-secondary);
+}
+
+.input-group input {
+    width: 100%;
+
+    padding: 0.85rem 1rem;
+
+    background: #12151d;
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    font-size: 1rem;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+button {
+    padding: 0.85rem 1.4rem;
+
+    border: none;
+    border-radius: 8px;
+
+    background: var(--accent);
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    transition: 0.2s;
+}
+
+button:hover {
+    background: var(--accent-hover);
+}
+
+/* ========================================
+   TABELLEN
+======================================== */
+
+.table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    -webkit-overflow-scrolling: touch;
+
+    margin-top: 1rem;
+}
+
+table {
+    width: max-content;
+    min-width: 600px;
+
+    border-collapse: collapse;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+thead {
+    background: #222733;
+}
+
+th {
+    text-align: left;
+
+    padding: 0.9rem 1rem;
+
+    font-weight: 600;
+    color: var(--text);
+
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    padding: 0.9rem 1rem;
+
+    color: var(--text-secondary);
+
+    border-bottom: 1px solid var(--border);
+}
+
+th,
+td {
+    white-space: nowrap;
+}
+
+tbody tr:hover {
+    background: var(--surface-hover);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ========================================
+   WERTE-GRUPPEN
+======================================== */
+
+.values-grid {
+    display: grid;
+    gap: 0.75rem;
+
+    margin-top: 0.75rem;
+}
+
+.value-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 1rem;
+
+    padding: 0.8rem 1rem;
+
+    background: rgba(255,255,255,0.03);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.label {
+    color: var(--text-secondary);
+}
+
+.value {
+    color: #60a5fa;
+
+    font-family: Consolas, monospace;
+    font-weight: 600;
+}
+
+.value-item.highlight {
+    border-color: var(--accent);
+    background: var(--success-bg);
+}
+
+/* ========================================
+   SVG / DIAGRAMME
+======================================== */
+
+svg {
+    width: 100%;
+    height: auto;
+}
+
+img {
+    width: 100%;
+    height: auto;
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .container {
+        padding: 0.75rem;
+    }
+
+    .input-grid {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    table {
+        min-width: 500px;
+    }
+
+    th,
+    td {
+        padding: 0.75rem;
+        font-size: 0.9rem;
+    }
+
+    .task-card {
+        padding: 1rem;
+    }
+}
+
+/* ========================================
+   SCHNITTKRAFTLINIEN
+======================================== */
+
+.beam {
+    stroke: white;
+}
+
+svg text {
+    fill: var(--text-secondary);
+}
+
+.axial-force {
+    stroke: green;
+
+    background: none;
+}
+
+.shear-force {
+    stroke: red;
+
+    background: none;
+}
+
+.bending-moment {
+    stroke: blue;
+}
